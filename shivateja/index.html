@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare - Vehicle Service Booking</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #222;
+        }
+
+        /* Navigation */
+        nav {
+            background: #111827;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h1 {
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 450px;
+            background: linear-gradient(
+                rgba(0,0,0,0.65),
+                rgba(0,0,0,0.65)
+            ),
+            url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc")
+            center/cover;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h2 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #0ea5e9;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #0284c7;
+        }
+
+        /* Services */
+        .section {
+            padding: 60px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Booking */
+        .booking-container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #16a34a;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #15803d;
+        }
+
+        /* Contact */
+        .contact {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .contact h2 {
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #030712;
+            color: #aaa;
+            text-align: center;
+            padding: 18px;
+        }
+
+        /* Responsive */
+        @media(max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h2 {
+                font-size: 32px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>🚗 AutoCare</h1>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#booking">Book Service</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h2>Online Vehicle Service Booking</h2>
+
+            <p>
+                Book your vehicle service quickly and easily.
+            </p>
+
+            <a href="#booking" class="btn">
+                Book Your Service
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services -->
+    <section class="section" id="services">
+
+        <div class="section-title">
+
+            <h2>Our Services</h2>
+
+            <p>Choose the service your vehicle needs</p>
+
+        </div>
+
+
+        <div class="services">
+
+            <div class="service-card">
+
+                <div class="icon">🔧</div>
+
+                <h3>General Service</h3>
+
+                <p>
+                    Complete inspection and maintenance
+                    of your vehicle.
+                </p>
+
+                <button class="btn"
+                        onclick="selectService('General Service')">
+                    Select
+                </button>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="icon">🛢️</div>
+
+                <h3>Oil Change</h3>
+
+                <p>
+                    Engine oil replacement and basic
+                    engine inspection.
+                </p>
+
+                <button class="btn"
+                        onclick="selectService('Oil Change')">
+                    Select
+                </button>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="icon">🛞</div>
+
+                <h3>Wheel Service</h3>
+
+                <p>
+                    Wheel alignment, balancing and
+                    tyre inspection.
+                </p>
+
+                <button class="btn"
+                        onclick="selectService('Wheel Service')">
+                    Select
+                </button>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <div class="icon">🔋</div>
+
+                <h3>Battery Service</h3>
+
+                <p>
+                    Battery testing, replacement and
+                    charging service.
+                </p>
+
+                <button class="btn"
+                        onclick="selectService('Battery Service')">
+                    Select
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Booking Section -->
+    <section class="section" id="booking">
+
+        <div class="section-title">
+
+            <h2>Book a Service</h2>
+
+            <p>Fill in your vehicle details</p>
+
+        </div>
+
+
+        <div class="booking-container">
+
+            <form id="bookingForm">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Customer Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter phone number"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="vehicle">
+                            Vehicle Type
+                        </label>
+
+                        <select id="vehicle" required>
+
+                            <option value="">
+                                Select Vehicle
+                            </option>
+
+                            <option value="Car">
+                                Car
+                            </option>
+
+                            <option value="Bike">
+                                Bike
+                            </option>
+
+                            <option value="SUV">
+                                SUV
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="number">
+                            Vehicle Number
+                        </label>
+
+                        <input
+                            type="text"
+                            id="number"
+                            placeholder="e.g. TN 01 AB 1234"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="service">
+                            Service Type
+                        </label>
+
+                        <select id="service" required>
+
+                            <option value="">
+                                Select Service
+                            </option>
+
+                            <option value="General Service">
+                                General Service
+                            </option>
+
+                            <option value="Oil Change">
+                                Oil Change
+                            </option>
+
+                            <option value="Wheel Service">
+                                Wheel Service
+                            </option>
+
+                            <option value="Battery Service">
+                                Battery Service
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="date">
+                            Service Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="time">
+                        Preferred Time
+                    </label>
+
+                    <select id="time" required>
+
+                        <option value="">
+                            Select Time
+                        </option>
+
+                        <option>09:00 AM</option>
+                        <option>10:00 AM</option>
+                        <option>11:00 AM</option>
+                        <option>12:00 PM</option>
+                        <option>02:00 PM</option>
+                        <option>03:00 PM</option>
+                        <option>04:00 PM</option>
+                        <option>05:00 PM</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Additional Requirements
+                    </label>
+
+                    <textarea
+                        id="message"
+                        rows="4"
+                        placeholder="Describe any problem with your vehicle..."
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-btn">
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+        <h2>Contact AutoCare</h2>
+
+        <p>📞 +91 98765 43210</p>
+
+        <p>📧 support@autocare.com</p>
+
+        <p>📍 Chennai, Tamil Nadu</p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 AutoCare | Online Vehicle Service Booking System
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        function selectService(serviceName) {
+
+            document.getElementById("service").value = serviceName;
+
+            document.getElementById("booking")
+                    .scrollIntoView({
+                        behavior: "smooth"
+                    });
+        }
+
+
+        document.getElementById("bookingForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value;
+
+            const service =
+                document.getElementById("service").value;
+
+            const date =
+                document.getElementById("date").value;
+
+            alert(
+                "Booking Successful! 🚗\n\n" +
+                "Customer: " + name + "\n" +
+                "Service: " + service + "\n" +
+                "Date: " + date
+            );
+
+            this.reset();
+
+        });
+
+    </script>
+
+</body>
+</html>
